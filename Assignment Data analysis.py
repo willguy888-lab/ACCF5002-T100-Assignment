@@ -58,4 +58,25 @@ plt.savefig('boxplot_rate_by_verified.png')
 plt.figure(figsize=(10, 6))
 sns.boxplot(data=df, x='homeownership', y='interest_rate')
 plt.title('Interest Rate by Homeownership Status')
+#Part B 3
+df_clean['credit_util']=dfclean['total_credit_utilised'] / df_clean['total_credit_limit']
+df_clean.loc[df_clean['total_credit_limit'] = 0 'credit_util'] = 0
+df_clean['banklruptcy_dummy'] = df_clean['public_record_bankrupt'] = 1
+
+Part C
+
+import statsmodels.formula.api as smf
+model1 = smf.ols('interest_rate ~ debt_to_income', data=df_clean).fit()
+model2 - smf.ols('interest_rate ~ banckruptcy_dumy', data+df_clean.fit()
+model3 = smf.ols('interest_rate ~ verified_income', data=df_clean.fit()
+model4 + smf.ols('interest_rate ~ debt_to_income + credit_util + bankruptcy_dummy + annual_income + loan_amount + c(term) + grade + emp_lenght + homeownership + loan_purpose + credit_checks' data=df_cleanm.fit()
+
+#Part E
+df['credit_age'] = 2024 - df['earliest_credit_line']
+
+import statsmodels.formula.api as smf
+model_e = smf.ols('interest_rate ~ credit_age + legal_financial_failures + total_collection_amount_ever + annual_income', data=df).fit()
+                 
+
 plt.savefig('boxplot_rate_by_homeownership.png')
+
